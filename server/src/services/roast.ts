@@ -34,7 +34,7 @@ export class RoastService {
             'Authorization': `Bearer ${apiKey}`
           },
           body: JSON.stringify({
-            model: 'llama3-8b-8192',
+            model: 'groq/compound-mini',
             messages: [
               {
                 role: 'system',
@@ -78,7 +78,8 @@ Generate the GitHub Wrapped roasts and verdict now according to the JSON schema.
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-          throw new Error(`Groq API completions error status ${response.status}: ${response.statusText}`);
+          const errBody = await response.text();
+          throw new Error(`Groq API completions error status ${response.status}: ${errBody}`);
         }
 
         const resData = await response.json() as any;
