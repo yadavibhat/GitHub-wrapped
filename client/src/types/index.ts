@@ -42,19 +42,84 @@ export interface NormalizedGitHubData {
   events: GitHubEvent[];
 }
 
+export interface ProductivityStats {
+  totalCommits: number;
+  linesAdded: number | null;
+  linesDeleted: number | null;
+  netLines: number | null;
+  activeRepositories: number;
+  activeDays: number;
+}
+
+export interface TimeStats {
+  mostActiveHour: number | null;
+  mostActiveDay: number | null;
+  nightCommitPercentage: number;
+  threeAMCommitter: boolean;
+}
+
+export interface LanguageStats {
+  topCommitWord: string | null;
+  longestCommitMessage: string | null;
+}
+
+export interface BugStats {
+  bugsFixed: number;
+  bugRelatedCommits: number;
+  reverts: number;
+  hotfixes: number;
+}
+
+export interface FunnyStats {
+  mostDangerousCommit: {
+    message: string;
+    sha: string | null;
+    reason: string;
+  } | null;
+  mostSuspiciousCommitMessage: string | null;
+  overengineeringScore: {
+    score: number;
+    explanation: string;
+  };
+  starredButAbandoned: string | null;
+  finalCommitsCount: number;
+}
+
 export interface DeveloperStats {
-  totalStars: number;
-  totalForks: number;
-  mostUsedLanguage: string;
-  commitsCount: number;
+  productivity: ProductivityStats;
+  time: TimeStats;
+  language: LanguageStats;
+  bug: BugStats;
+  funny: FunnyStats;
+}
+
+export interface SlideCandidate {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  score: number;
+  type: string;
+}
+
+export interface DeveloperPersonality {
+  type: 'CHAOS ENGINEER' | 'NIGHT OWL' | 'COMMIT MACHINE' | 'BUG WHISPERER' | 'THE PERFECTIONIST' | 'INFRASTRUCTURE ENTHUSIAST' | 'THE "FINAL_FINAL" DEVELOPER' | 'STEADY BUILDER';
+  description: string;
+  redFlag: string;
+  greenFlag: string;
 }
 
 export interface RoastResult {
-  roast: string;
-  personality: string;
+  slides: Array<{ statKey: string; headline: string; roast: string }>;
+  verdict: string;
+  personalityLine: string;
+  redFlagLine: string;
+  greenFlagLine: string;
 }
 
 export interface WrappedResult extends NormalizedGitHubData {
-  stats?: DeveloperStats;
-  roast?: RoastResult;
+  stats: DeveloperStats;
+  slides: SlideCandidate[];
+  personality: DeveloperPersonality;
+  roast: RoastResult;
 }

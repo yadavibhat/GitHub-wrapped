@@ -1,11 +1,11 @@
-import type { NormalizedGitHubData } from '../types';
+import type { WrappedResult } from '../types';
 
 const API_BASE = 'http://localhost:3000/api';
 
 /**
  * Sends a username to the backend wrapped route to fetch normalized github data.
  */
-export async function fetchGitHubWrapped(username: string): Promise<NormalizedGitHubData> {
+export async function fetchGitHubWrapped(username: string): Promise<WrappedResult> {
   const response = await fetch(`${API_BASE}/wrapped`, {
     method: 'POST',
     headers: {
