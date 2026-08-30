@@ -39,3 +39,29 @@ export interface WrappedResult {
     durationMs: number;
   };
 }
+
+// --- Battle Mode Types ---
+
+export interface BattleCategoryResult {
+  name: string;
+  winner: 'A' | 'B' | 'Tie';
+  valueA: number;
+  valueB: number;
+}
+
+export interface BattleOutcome {
+  winner: 'A' | 'B' | 'Tie';
+  categories: BattleCategoryResult[];
+  verdict: string;
+}
+
+export interface BattleResult {
+  playerA: WrappedResult;
+  playerB: WrappedResult;
+  battle: BattleOutcome;
+  meta: {
+    cached: boolean;
+    generatedAt: string;
+    durationMs: number;
+  };
+}

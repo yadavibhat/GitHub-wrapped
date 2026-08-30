@@ -3,6 +3,8 @@ import { useWrapped } from './hooks/useWrapped';
 import { Landing } from './components/Landing';
 import { Loading } from './components/Loading';
 import { SummaryCard } from './components/SummaryCard';
+import { SummaryCardExport } from './components/SummaryCardExport';
+import { toPng } from 'html-to-image';
 import { StorySlide } from './components/StorySlide';
 import { ProgressBar } from './components/ProgressBar';
 import { PersonalitySlide } from './components/PersonalitySlide';
@@ -33,6 +35,8 @@ function App() {
   const [storyPlaying, setStoryPlaying] = useState(true);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const timerRef = useRef<any>(null);
+  // Export handling state
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     if (mode !== 'original' || !data || !storyPlaying) return;
@@ -99,6 +103,26 @@ function App() {
   const replayStory = () => {
     setCurrentSlideIndex(0);
     setStoryPlaying(true);
+  };
+
+  // Export handling function
+  const handleExport = async () => {
+    try {
+      setExporting(true);
+      const node = document.getElementById('github-wrapped-export-card');
+      if (!node) throw new Error('Export element not found');
+      const dataUrl = await toPng(node as HTMLElement);
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      const safeUsername = data?.profile?.username?.replace(/[^a-zA-Z0-9_-]/g, '') || 'user';
+      link.download = `github-wrapped-${safeUsername}.png`;
+      link.click();
+    } catch (e) {
+      console.error('Export failed', e);
+      alert('Failed to generate image. Please try again.');
+    } finally {
+      setExporting(false);
+    }
   };
 
   // --- Stitch-Style State & Effects ---
@@ -271,8 +295,14 @@ function App() {
             data={data}
             onReset={reset}
             onReplay={replayStory}
+            onExport={handleExport}
+            exporting={exporting}
             onBattleMode={handleBattleModeOriginal}
           />
+          {/* Hidden export card for PNG generation */}
+          <div style={{ position: 'absolute', left: '-10000px', top: 0 }}>
+            <SummaryCardExport data={data} mode={mode} />
+          </div>
         </div>
       );
     }
@@ -281,20 +311,20 @@ function App() {
   }
 
   // --- RENDER STITCH MODE ---
+  // Battle mode can be entered independently of wrapped data
+  if (stitchBattleMode) {
+    return (
+      <StitchBattleMode
+        onBack={() => setStitchBattleMode(false)}
+      />
+    );
+  }
+
   if (loading) {
     return <StitchLoading />;
   }
 
   if (data) {
-    if (stitchBattleMode) {
-      return (
-        <StitchBattleMode
-          data={data}
-          onBack={() => setStitchBattleMode(false)}
-        />
-      );
-    }
-
     if (stitchPlaying) {
       const roastSlides = data.roast?.slides || [];
       const totalSlides = 4 + roastSlides.length;
@@ -437,7 +467,7 @@ function App() {
     );
   }
 
-  return <StitchLanding onSearch={getWrapped} loading={loading} error={error} />;
+  return <StitchLanding onSearch={getWrapped} loading={loading} error={error} onBattleMode={() => setStitchBattleMode(true)} />;
 }
 
 export default App;

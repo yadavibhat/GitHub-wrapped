@@ -4,9 +4,10 @@ interface LandingProps {
   onSearch: (username: string) => void;
   loading: boolean;
   error: string | null;
+  onBattleMode?: () => void;
 }
 
-export function Landing({ onSearch, loading, error }: LandingProps) {
+export function Landing({ onSearch, loading, error, onBattleMode }: LandingProps) {
   const [username, setUsername] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -100,6 +101,19 @@ export function Landing({ onSearch, loading, error }: LandingProps) {
               Est. runtime: <span className="text-[#5b5e66] font-bold">120ms</span>
             </span>
           </div>
+
+          {/* Battle Mode entry point */}
+          {onBattleMode && (
+            <div className="text-center w-full pt-2">
+              <button
+                type="button"
+                onClick={onBattleMode}
+                className="font-mono text-[10px] text-[#5b5e66] hover:text-[#005525] uppercase tracking-widest font-semibold transition-colors underline underline-offset-4 decoration-[#707a6f]/30 hover:decoration-[#005525]/50"
+              >
+                Or try Battle Mode →
+              </button>
+            </div>
+          )}
         </form>
       </main>
     </div>

@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import wrappedRouter from './routes/wrapped.js';
 import battleRouter from './routes/battle.js';
+import crowdRouter from './routes/crowd.js';
 
 // Load environment variables from the root .env file
 dotenv.config({ path: path.join(__dirname, '../../.env') });
@@ -17,7 +18,7 @@ app.use(cors({
   origin: clientUrl,
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
 // Routes
 app.get('/api/health', (req, res) => {
@@ -27,6 +28,7 @@ app.get('/api/health', (req, res) => {
 // Mount sub-routers
 app.use('/api', wrappedRouter);
 app.use('/api', battleRouter);
+app.use('/api', crowdRouter);
 
 // Start server
 app.listen(port, () => {

@@ -1,6 +1,5 @@
 import type { WrappedResult } from '../types';
-
-const API_BASE = 'http://localhost:3000/api';
+import { API_BASE } from './config';
 
 /**
  * Sends a username to the backend wrapped route to fetch normalized github data.
@@ -16,7 +15,8 @@ export async function fetchGitHubWrapped(username: string): Promise<WrappedResul
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.error || `Request failed with status ${response.status}`);
+    const message = errorData?.error?.message || errorData?.error || `Request failed with status ${response.status}`;
+    throw new Error(message);
   }
 
   return response.json();
