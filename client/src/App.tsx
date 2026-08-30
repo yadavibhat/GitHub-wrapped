@@ -92,7 +92,7 @@ function App() {
       if (currentSlideIndex === 0) {
         // Intro Slide
         isIntro = true;
-        slideTitle = `Meet @${data.profile.login}`;
+        slideTitle = `Meet @${data.profile.username}`;
         slideDesc = `Welcome to your GitHub Wrapped. We parsed your repositories, event timestamps, commit words, and config files to assemble a savage summary of your coding activity. Prepare to be roasted.`;
       } else if (currentSlideIndex <= roastSlides.length) {
         // Roast Slides
@@ -148,8 +148,8 @@ function App() {
                 <div className="p-8 bg-slate-900/60 rounded-3xl border border-slate-800/80 backdrop-blur-md max-w-xl mx-auto text-center shadow-2xl space-y-6">
                   <div className="flex justify-center mb-2">
                     <img
-                      src={data.profile.avatar_url}
-                      alt={data.profile.login}
+                      src={data.profile.avatarUrl}
+                      alt={data.profile.username}
                       className="w-24 h-24 rounded-full border-4 border-purple-500 shadow-xl"
                     />
                   </div>

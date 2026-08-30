@@ -72,3 +72,30 @@ export interface DeveloperPersonality {
   redFlag: string;
   greenFlag: string;
 }
+
+export interface WrappedResponse {
+  profile: {
+    username: string;
+    displayName: string;
+    avatarUrl: string;
+  };
+  stats: {
+    totalCommits: number;
+    linesAdded: number;
+    linesDeleted: number;
+    netLines: number;
+    mostActiveHour: number | null;
+    mostActiveDay: string | null;
+    nightCommitPercentage: number;
+    topCommitWord: string | null;
+    bugsFixed: number;
+    reverts: number;
+  };
+  personality: DeveloperPersonality;
+  roast: RoastResult;
+  meta: {
+    cached: boolean;
+    generatedAt: string;
+    durationMs: number;
+  };
+}

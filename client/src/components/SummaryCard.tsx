@@ -17,13 +17,13 @@ export function SummaryCard({ data, onReset, onReplay }: SummaryCardProps) {
 
       <div className="flex items-center gap-4 mb-6 relative z-10">
         <img
-          src={profile.avatar_url}
-          alt={profile.name || profile.login}
+          src={profile.avatarUrl}
+          alt={profile.displayName}
           className="w-16 h-16 rounded-full border-2 border-purple-500 shadow-lg"
         />
         <div>
-          <h2 className="text-2xl font-bold text-slate-100">{profile.name || profile.login}</h2>
-          <p className="text-purple-400 font-mono text-sm">@{profile.login}</p>
+          <h2 className="text-2xl font-bold text-slate-100">{profile.displayName}</h2>
+          <p className="text-purple-400 font-mono text-sm">@{profile.username}</p>
         </div>
       </div>
 
@@ -37,20 +37,20 @@ export function SummaryCard({ data, onReset, onReplay }: SummaryCardProps) {
       {/* Quick Statistics Grid */}
       <div className="grid grid-cols-2 gap-4 mb-6 relative z-10">
         <div className="p-4 bg-slate-950/40 rounded-2xl border border-slate-850">
-          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Active Repositories</div>
-          <div className="text-2xl font-bold text-slate-100">{stats.productivity.activeRepositories}</div>
+          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Total Commits</div>
+          <div className="text-2xl font-bold text-slate-100">{stats.totalCommits}</div>
         </div>
         <div className="p-4 bg-slate-950/40 rounded-2xl border border-slate-850">
-          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Active Days</div>
-          <div className="text-2xl font-bold text-slate-100">{stats.productivity.activeDays}</div>
+          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Active Day</div>
+          <div className="text-2xl font-bold text-slate-100">{stats.mostActiveDay || 'N/A'}</div>
         </div>
         <div className="p-4 bg-slate-950/40 rounded-2xl border border-slate-850">
-          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Night owl</div>
-          <div className="text-2xl font-bold text-slate-100">{stats.time.nightCommitPercentage}%</div>
+          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Night Owl Ratio</div>
+          <div className="text-2xl font-bold text-slate-100">{stats.nightCommitPercentage}%</div>
         </div>
         <div className="p-4 bg-slate-950/40 rounded-2xl border border-slate-850">
-          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Overengineering</div>
-          <div className="text-2xl font-bold text-slate-100">{stats.funny.overengineeringScore.score}%</div>
+          <div className="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-1">Bugs Fixed</div>
+          <div className="text-2xl font-bold text-slate-100">{stats.bugsFixed}</div>
         </div>
       </div>
 
