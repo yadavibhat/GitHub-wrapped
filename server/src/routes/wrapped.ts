@@ -11,6 +11,7 @@ import { roastService } from '../services/roast.js';
 const router = Router();
 
 router.post('/wrapped', async (req, res) => {
+  const requestStart = Date.now();
   try {
     const rawUsername = req.body?.username;
 
@@ -20,6 +21,8 @@ router.post('/wrapped', async (req, res) => {
     // 2. Cache check
     const cachedData = gitHubCache.get<any>(username);
     if (cachedData) {
+      const cacheLatency = Date.now() - requestStart;
+      console.log(`[LATENCY] Cache hit for ${username} in ${cacheLatency}ms`);
       return res.json(cachedData);
     }
 
@@ -41,6 +44,12 @@ router.post('/wrapped', async (req, res) => {
 
     // 5. Cache success payload
     gitHubCache.set(username, responsePayload);
+
+    const totalDuration = Date.now() - requestStart;
+    console.log(`[LATENCY] Total request execution for ${username}: ${totalDuration}ms`);
+    if (totalDuration > 5000) {
+      console.warn(`[LATENCY WARNING] Request for ${username} exceeded 5s threshold: ${totalDuration}ms`);
+    }
 
     return res.json(responsePayload);
   } catch (error: any) {
