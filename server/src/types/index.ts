@@ -54,3 +54,17 @@ export interface NormalizedGitHubData {
   repositories: GitHubRepository[];
   events: GitHubEvent[];
 }
+
+export interface DeveloperStats {
+  // Statistics computed from raw data
+  totalStars: number;
+  totalForks: number;
+  mostUsedLanguage: string;
+  commitsCount: number;
+  // placeholder for further statistics
+}
+
+export interface RoastResult {
+  roast: string;
+  personality: string;
+}

@@ -1,11 +1,5 @@
-import { GitHubUserProfile, GitHubRepository, GitHubEvent, NormalizedGitHubData } from '../types/github.js';
-
-export class GitHubAPIError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-    this.name = 'GitHubAPIError';
-  }
-}
+import { GitHubUserProfile, GitHubRepository, GitHubEvent, NormalizedGitHubData } from '../types/index.js';
+import { GitHubAPIError } from '../utils/errors.js';
 
 // Helper function to make authenticated fetches with timeouts
 async function githubFetch<T>(url: string, timeoutMs = 10000): Promise<T> {
