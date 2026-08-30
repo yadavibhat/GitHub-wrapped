@@ -1,4 +1,4 @@
-
+import { motion } from 'framer-motion';
 
 interface StorySlideProps {
   title: string;
@@ -7,11 +7,19 @@ interface StorySlideProps {
 
 export function StorySlide({ title, description }: StorySlideProps) {
   return (
-    <div className="p-8 bg-slate-900/60 rounded-3xl border border-slate-800/80 backdrop-blur-md max-w-xl mx-auto text-center shadow-2xl">
-      <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-400 mb-4">
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+      className="w-full max-w-xl mx-auto px-6 text-center select-none"
+    >
+      <h1 className="text-4xl sm:text-6xl font-extrabold text-[#24292e] leading-tight tracking-tight uppercase break-words mb-6 font-sans">
         {title}
-      </h2>
-      <p className="text-slate-300 text-lg leading-relaxed">{description}</p>
-    </div>
+      </h1>
+      <p className="text-lg sm:text-2xl text-[#586069] leading-relaxed tracking-tight max-w-lg mx-auto font-sans font-medium">
+        {description}
+      </p>
+    </motion.div>
   );
 }
