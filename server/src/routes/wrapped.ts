@@ -4,6 +4,8 @@ import { gitHubCache } from '../services/cache.js';
 import { validateUsername } from '../utils/validation.js';
 import { GitHubAPIError, ValidationError } from '../utils/errors.js';
 
+import { statsService } from '../services/stats.js';
+
 const router = Router();
 
 router.post('/wrapped', async (req, res) => {
@@ -14,7 +16,7 @@ router.post('/wrapped', async (req, res) => {
     const username = validateUsername(rawUsername);
 
     // 2. Cache check
-    const cachedData = gitHubCache.get(username);
+    const cachedData = gitHubCache.get<any>(username);
     if (cachedData) {
       return res.json(cachedData);
     }
@@ -22,10 +24,19 @@ router.post('/wrapped', async (req, res) => {
     // 3. Fetch from API
     const data = await gitHubService.getUserData(username);
 
-    // 4. Cache success data
-    gitHubCache.set(username, data);
+    // 4. Compute statistics & slide candidates
+    const stats = statsService.calculateStats(data);
+    const slides = statsService.generateSlides(stats);
+    const responsePayload = {
+      ...data,
+      stats,
+      slides
+    };
 
-    return res.json(data);
+    // 5. Cache success payload
+    gitHubCache.set(username, responsePayload);
+
+    return res.json(responsePayload);
   } catch (error: any) {
     if (error instanceof ValidationError) {
       return res.status(400).json({ error: error.message });

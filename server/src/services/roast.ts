@@ -6,8 +6,10 @@ export class RoastService {
    * Currently returns a structured stub pending LLM integration in later batches.
    */
   async generateRoast(stats: DeveloperStats): Promise<RoastResult> {
-    const roast = `Wow, ${stats.totalStars} stars? Try harder. You spent most of your year coding in ${stats.mostUsedLanguage}. We hope you like brackets.`;
-    const personality = `The ${stats.mostUsedLanguage} Enthusiast`;
+    const topWord = stats.language.topCommitWord || 'code';
+    const activeRepos = stats.productivity.activeRepositories;
+    const roast = `Wow, ${activeRepos} active repositories? Try harder. Your favorite word in commits was "${topWord}". We hope you like brackets.`;
+    const personality = `The "${topWord}" Enthusiast`;
 
     return {
       roast,
