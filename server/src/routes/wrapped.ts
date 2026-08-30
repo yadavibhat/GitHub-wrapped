@@ -6,6 +6,7 @@ import { GitHubAPIError, ValidationError } from '../utils/errors.js';
 
 import { statsService } from '../services/stats.js';
 import { personalityService } from '../services/personality.js';
+import { roastService } from '../services/roast.js';
 
 const router = Router();
 
@@ -25,15 +26,17 @@ router.post('/wrapped', async (req, res) => {
     // 3. Fetch from API
     const data = await gitHubService.getUserData(username);
 
-    // 4. Compute statistics, slide candidates, and personality classifier
+    // 4. Compute statistics, slide candidates, personality classifier, and LLM roasts
     const stats = statsService.calculateStats(data);
     const slides = statsService.generateSlides(stats);
     const personality = personalityService.classify(stats);
+    const roast = await roastService.generateRoast(stats, personality);
     const responsePayload = {
       ...data,
       stats,
       slides,
-      personality
+      personality,
+      roast
     };
 
     // 5. Cache success payload

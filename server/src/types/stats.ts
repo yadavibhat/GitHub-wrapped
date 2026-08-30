@@ -59,8 +59,11 @@ export interface SlideCandidate {
 }
 
 export interface RoastResult {
-  roast: string;
-  personality: string;
+  slides: Array<{ statKey: string; headline: string; roast: string }>;
+  verdict: string;
+  personalityLine: string;
+  redFlagLine: string;
+  greenFlagLine: string;
 }
 
 export interface DeveloperPersonality {
