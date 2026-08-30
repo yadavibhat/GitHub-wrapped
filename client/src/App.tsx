@@ -93,7 +93,7 @@ function App() {
   };
 
   const handleBattleModeOriginal = () => {
-    alert('Battle Mode is coming soon! Get ready to challenge other developers.');
+    setStitchBattleMode(true);
   };
 
   const skipStory = () => {
@@ -195,6 +195,15 @@ function App() {
       default: return stats.totalCommits || 0;
     }
   };
+
+  // Battle mode can be entered independently of mode or wrapped data
+  if (stitchBattleMode) {
+    return (
+      <StitchBattleMode
+        onBack={() => setStitchBattleMode(false)}
+      />
+    );
+  }
 
   // --- RENDER ORIGINAL MODE ---
   if (mode === 'original') {
@@ -307,19 +316,10 @@ function App() {
       );
     }
 
-    return <Landing onSearch={getWrapped} loading={loading} error={error} />;
+    return <Landing onSearch={getWrapped} loading={loading} error={error} onBattleMode={() => setStitchBattleMode(true)} />;
   }
 
   // --- RENDER STITCH MODE ---
-  // Battle mode can be entered independently of wrapped data
-  if (stitchBattleMode) {
-    return (
-      <StitchBattleMode
-        onBack={() => setStitchBattleMode(false)}
-      />
-    );
-  }
-
   if (loading) {
     return <StitchLoading />;
   }

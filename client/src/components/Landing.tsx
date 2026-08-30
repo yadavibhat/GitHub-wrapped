@@ -5,9 +5,10 @@ interface LandingProps {
   onSearch: (username: string) => void;
   loading: boolean;
   error: string | null;
+  onBattleMode?: () => void;
 }
 
-export function Landing({ onSearch, loading, error }: LandingProps) {
+export function Landing({ onSearch, loading, error, onBattleMode }: LandingProps) {
   const [username, setUsername] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -81,6 +82,18 @@ export function Landing({ onSearch, loading, error }: LandingProps) {
             >
               {error}
             </motion.p>
+          )}
+
+          {onBattleMode && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={onBattleMode}
+                className="text-xs text-[#0366d6] hover:underline font-semibold"
+              >
+                Or try Battle Mode →
+              </button>
+            </div>
           )}
         </form>
 
