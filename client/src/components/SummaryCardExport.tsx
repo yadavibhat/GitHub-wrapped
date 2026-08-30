@@ -12,7 +12,6 @@ export function SummaryCardExport({ data, mode = 'original' }: SummaryCardExport
   const isStitch = mode === 'stitch';
   const primaryColor = isStitch ? '#005525' : '#24292e';
   const primaryText = '#121d27';
-  const secondaryText = '#5b5e66';
   const outlineColor = '#707a6f';
   const bgFill = isStitch ? '#f7f9ff' : '#ffffff';
 
