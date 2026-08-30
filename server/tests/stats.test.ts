@@ -1,5 +1,6 @@
 import { statsService } from '../src/services/stats.js';
 import { NormalizedGitHubData } from '../src/types/index.js';
+import { personalityService } from '../src/services/personality.js';
 
 console.log('Starting StatsService deterministic unit assertions...');
 
@@ -298,5 +299,54 @@ function runEdgeCases() {
 }
 
 runEdgeCases();
+
+console.log('Running personality classifier unit assertions...');
+const p1 = personalityService.classify(stats);
+if (p1.type !== 'NIGHT OWL') {
+  console.error('FAIL Personality: Expected yadavibhat mock to be classified as NIGHT OWL, got', p1.type);
+  process.exit(1);
+}
+if (!p1.description || !p1.redFlag || !p1.greenFlag) {
+  console.error('FAIL Personality: missing description or flags');
+  process.exit(1);
+}
+
+// Test CHAOS ENGINEER classification
+const chaosStats = {
+  ...stats,
+  bug: {
+    ...stats.bug,
+    reverts: 5
+  }
+};
+const pChaos = personalityService.classify(chaosStats);
+if (pChaos.type !== 'CHAOS ENGINEER') {
+  console.error('FAIL Personality: Expected CHAOS ENGINEER, got', pChaos.type);
+  process.exit(1);
+}
+
+// Test INFRASTRUCTURE ENTHUSIAST classification
+const infraStats = {
+  ...stats,
+  time: {
+    ...stats.time,
+    nightCommitPercentage: 0,
+    threeAMCommitter: false
+  },
+  funny: {
+    ...stats.funny,
+    overengineeringScore: {
+      score: 95,
+      explanation: 'Overengineered!'
+    }
+  }
+};
+const pInfra = personalityService.classify(infraStats);
+if (pInfra.type !== 'INFRASTRUCTURE ENTHUSIAST') {
+  console.error('FAIL Personality: Expected INFRASTRUCTURE ENTHUSIAST, got', pInfra.type);
+  process.exit(1);
+}
+
+console.log('SUCCESS: Personality classifier unit assertions PASSED!');
 
 console.log('SUCCESS: All StatsService deterministic unit assertions PASSED!');

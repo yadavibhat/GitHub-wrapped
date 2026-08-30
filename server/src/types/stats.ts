@@ -38,6 +38,7 @@ export interface FunnyStats {
     explanation: string;
   };
   starredButAbandoned: string | null; // unavailable due to API constraints
+  finalCommitsCount: number;
 }
 
 export interface DeveloperStats {
@@ -60,4 +61,11 @@ export interface SlideCandidate {
 export interface RoastResult {
   roast: string;
   personality: string;
+}
+
+export interface DeveloperPersonality {
+  type: 'CHAOS ENGINEER' | 'NIGHT OWL' | 'COMMIT MACHINE' | 'BUG WHISPERER' | 'THE PERFECTIONIST' | 'INFRASTRUCTURE ENTHUSIAST' | 'THE "FINAL_FINAL" DEVELOPER' | 'STEADY BUILDER';
+  description: string;
+  redFlag: string;
+  greenFlag: string;
 }

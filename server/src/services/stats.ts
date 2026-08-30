@@ -193,6 +193,15 @@ export class StatsService {
       }
     }
 
+    // Count "final_final" commits
+    let finalCommitsCount = 0;
+    const finalRegex = /\b(final|last|real|now|fixed|checkin|prod)\b/i;
+    for (const commit of commits) {
+      if (finalRegex.test(commit.message)) {
+        finalCommitsCount++;
+      }
+    }
+
     // Overengineering heuristic
     let configFilesCount = 0;
     let configRepoKeywordCount = 0;
@@ -252,7 +261,8 @@ export class StatsService {
           score: rawOverengineeringScore,
           explanation: overengineeringExplanation
         },
-        starredButAbandoned: null
+        starredButAbandoned: null,
+        finalCommitsCount
       }
     };
   }
